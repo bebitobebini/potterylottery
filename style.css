@@ -136,3 +136,36 @@
 }
 
 @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+
+@layer components {
+  .signup { padding: var(--space-m); background-color: var(--color-surface); border-radius: var(--radius-m); }
+  .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-s); inline-size: 100%; }
+  .form__field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); max-inline-size: none; }
+  .form__input { inline-size: 100%; min-block-size: var(--tap-size); padding: var(--space-xs); color: var(--color-text); background-color: var(--field-bg); border: 1px solid var(--field-border); border-radius: var(--radius-s); }
+  .form__input:user-invalid { border: 2px solid var(--field-invalid); }
+  .form__group { padding: var(--space-s); border: 1px solid var(--field-border); border-radius: var(--radius-s); }
+  .form__check { display: flex; align-items: center; gap: var(--space-xs); min-block-size: var(--tap-size); }
+  .form__toggle { inline-size: var(--control-size); block-size: var(--control-size); }
+  .button { justify-self: start; min-block-size: var(--tap-size); padding: var(--space-xs) var(--space-m); font-weight: 700; color: var(--color-bg); background-color: var(--color-accent); border: 2px solid var(--color-accent); border-radius: var(--radius-s); cursor: pointer; }
+
+  /* Состояния */
+  a, .button, .form__input, .form__toggle, summary { transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+  a:hover, summary:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  a:active, summary:active { color: var(--color-text); }
+  .to-top:active { color: var(--color-bg); background-color: var(--color-text); }
+  .button:hover { color: var(--color-accent); background-color: var(--color-bg); }
+  .button:active { color: var(--color-bg); background-color: var(--color-text); border-color: var(--color-text); }
+  .form__input:hover, .form__toggle:hover { border-color: var(--color-accent); }
+  .form__input:active { background-color: var(--color-surface); }
+  a:focus-visible, summary:focus-visible, .button:focus-visible, .form__input:focus-visible, .form__toggle:focus-visible, .table-wrap:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  .button:disabled, .form__input:disabled, .form__toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  @media (min-width: 40rem) {
+    .figure__image { aspect-ratio: 16 / 9; }
+    .form__field { grid-template-columns: 14rem minmax(0, 1fr); align-items: center; }
+  }
+
+  @media (min-width: 48rem) {
+    .header, .footer { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  }
+}
