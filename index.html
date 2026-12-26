@@ -12,9 +12,9 @@
     <meta property="og:description" content="Узнайте, как создаётся керамика, познакомьтесь с изделиями мастерской и запишитесь на гончарное занятие.">
     <meta property="og:image" content="https://bebitobebini.github.io/potterylottery/img/pottery-workshop.jpg">
   </head>
-  <body id="top">
-    <header>
-      <a class="visually-hidden" href="#content">Перейти к основному содержанию</a>
+  <body class="page" id="top">
+    <header class="header">
+      <a class="skip-link" href="#content">Перейти к основному содержанию</a>
       <h1>Гончарная мастерская</h1>
       <p>Керамика ручной работы и занятия для начинающих</p>
 
@@ -34,12 +34,12 @@
 
         <p>Мы проводим занятия для начинающих, знакомим с инструментами и помогаем освоить работу на гончарном круге. Предварительный опыт не требуется.</p>
 
-        <figure>
-          <picture><img src="img/pottery-workshop.jpg"
+        <figure class="figure">
+          <img class="figure__image" src="img/pottery-workshop.jpg"
                width="800"
                height="533"
-               alt="Рабочее место гончара с глиной, инструментами и готовыми керамическими изделиями"></picture>
-          <figcaption>Рабочее место в гончарной мастерской</figcaption>
+               alt="Рабочее место гончара с глиной, инструментами и готовыми керамическими изделиями">
+          <figcaption class="figure__caption">Рабочее место в гончарной мастерской</figcaption>
         </figure>
       </section>
 
@@ -47,19 +47,19 @@
         <h2>Что можно создать</h2>
         <p>На занятиях участники знакомятся с формой и фактурой будущего изделия. В зависимости от программы можно попробовать сделать:</p>
 
-        <ul>
-          <li>чашку или небольшую кружку;</li>
-          <li>миску для повседневного использования;</li>
-          <li>декоративную вазу;</li>
-          <li>небольшую керамическую тарелку.</li>
+        <ul class="cards">
+          <li class="cards__item">чашку или небольшую кружку;</li>
+          <li class="cards__item">миску для повседневного использования;</li>
+          <li class="cards__item">декоративную вазу;</li>
+          <li class="cards__item">небольшую керамическую тарелку.</li>
         </ul>
 
-        <figure>
-          <picture><img src="img/ceramic-cups.jpg"
+        <figure class="figure">
+          <img class="figure__image" src="img/ceramic-cups.jpg"
                width="800"
                height="533"
-               alt="Керамические чашки ручной работы разных форм и оттенков"></picture>
-          <figcaption>Примеры керамической посуды ручной работы</figcaption>
+               alt="Керамические чашки ручной работы разных форм и оттенков">
+          <figcaption class="figure__caption">Примеры керамической посуды ручной работы</figcaption>
         </figure>
       </section>
 
@@ -67,7 +67,8 @@
         <h2>Расписание занятий</h2>
         <p>Для знакомства с гончарным делом можно выбрать один из двух вариантов занятия.</p>
 
-        <table>
+        <div class="table-wrap" tabindex="0">
+<table class="table">
           <caption>Расписание мастер-классов</caption>
           <thead>
             <tr>
@@ -92,6 +93,7 @@
             </tr>
           </tbody>
         </table>
+</div>
 
         <p>Даты занятий согласовываются при записи. Продолжительность одного мастер-класса — два часа.</p>
         <p><a href="signup.html">Посмотреть условия и записаться на занятие</a>.</p>
@@ -109,7 +111,7 @@
         <h2>Знакомство с процессом</h2>
         <p>Посмотрите видео о работе с глиной и создании керамических изделий.</p>
 
-        <video width="640" height="360" controls>
+        <video class="video" width="640" height="360" controls>
           <source src="media/pottery-process.mp4" type="video/mp4">
           <p>Видео недоступно. <a href="media/pottery-process.mp4">Открыть видео о создании керамики</a>.</p>
         </video>
@@ -120,17 +122,17 @@
       <section class="faq">
         <h2>Частые вопросы</h2>
 
-        <details>
+        <details class="faq__item">
           <summary>Нужен ли опыт для первого занятия?</summary>
           <p>Нет. Занятия рассчитаны на начинающих. Преподаватель объясняет основные приёмы и помогает во время работы.</p>
         </details>
 
-        <details>
+        <details class="faq__item">
           <summary>Нужно ли приносить собственные инструменты?</summary>
           <p>Нет. На время мастер-класса предоставляются глина, основные инструменты и рабочее место.</p>
         </details>
 
-        <details>
+        <details class="faq__item">
           <summary>Можно ли забрать готовое изделие домой сразу?</summary>
           <p>Обычно изделию требуются сушка и обжиг. Возможность и сроки получения готовой керамики обсуждаются на занятии.</p>
         </details>
@@ -144,10 +146,10 @@
       </section>
     </main>
 
-    <footer>
+    <footer class="footer">
       <p><span aria-hidden="true">◆</span> Гончарная мастерская — изделия ручной работы и занятия.</p>
       <p><a href="index.html">На главную страницу</a></p>
     </footer>
-    <a class="to-top" href="#top">Наверх</a>
+    <a class="to-top" href="#top" aria-label="Наверх">↑</a>
   </body>
 </html>
