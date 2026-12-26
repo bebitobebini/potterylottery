@@ -1,171 +1,822 @@
-/* Гончарная мастерская – таблица стилей */
+/* Мой проект – основная таблица стилей */
+
 @layer reset, base, components;
 
-@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/pt-sans-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/pt-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2122; }
-@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/pt-sans-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/pt-sans-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2122; }
-@font-face { font-family: "Oswald"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/oswald-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Oswald"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/oswald-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2122; }
+
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/pt-sans-cyrillic-400-normal.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+ }
+ 
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/pt-sans-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2122;
+ }
+/* Основной шрифт: PT Sans, полужирное начертание */
+@font-face {
+ font-family: "PT Sans";
+ font-style: normal;
+ font-weight: 700;
+ font-display: swap;
+ src: url(fonts/pt-sans-cyrillic-700-normal.woff2) format("woff2");
+ unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/pt-sans-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2122;
+ }
+ 
+/* Акцентный шрифт: Oswald, для заголовков */
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/oswald-cyrillic-700-normal.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+ }
+ 
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/oswald-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2122;
+ }
 
 @layer reset {
-  *, *::before, *::after { box-sizing: border-box; }
-  :where(body, h1, h2, h3, p, ul, ol, figure, blockquote, fieldset) { margin: 0; padding: 0; }
-  :where(img, video) { display: block; max-inline-size: 100%; block-size: auto; }
-  :where(input, button, textarea, select) { font: inherit; }
+  /* Размеры блока считаются по его внешней границе */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Внешние отступы задаёт таблица стилей, а не браузер */
+  body {
+    margin: 0;
+  }
+
+  :where(h1, h2, h3, h4, p, ul, ol, figure, blockquote) {
+    margin-block: 0;
+  }
+
+  /* Медиа не выходит за ширину родителя */
+  :where(img, video, iframe) {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  /* Поля формы наследуют шрифт страницы */
+  :where(input, button, textarea, select) {
+    font: inherit;
+  }
 }
 
 @layer base {
-  :root {
-    color-scheme: light dark;
-    /* Цвета: фарфор и кобальтовая глазурь */
-    --color-bg: #fbfbfd;
-    --color-text: #14161e;
-    --color-accent: #1a40e7;
-    --color-surface: #e7eafd;
-    --color-note: #8a1c1c;
-    --color-footer-bg: #14161e;
-    --color-footer-text: #f3f5fe;
-    --field-bg: #ffffff;
-    --field-border: #6b7080;
-    --field-invalid: #b42318;
-    --shadow: 0 8px 24px rgb(20 22 30 / 14%);
-    /* Интервалы и размеры */
-    --space-xs: 0.5rem;
-    --space-s: 1rem;
-    --space-m: clamp(1.25rem, 1rem + 1vi, 1.5rem);
-    --space-l: clamp(2rem, 1.5rem + 2vi, 4rem);
-    --radius-s: 0.375rem;
-    --radius-m: 0.75rem;
-    --tap-size: 2.75rem;
-    --control-size: 1.25rem;
-    --page-measure: 64rem;
-    --measure: 68ch;
-    /* Типографика */
-    --font-base: "PT Sans", Arial, sans-serif;
-    --font-display: "Oswald", "PT Sans", Arial, sans-serif;
-    --text-s: 0.875rem;
-    --text-base: 1rem;
-    --text-md: 1.25rem;
-    --text-lg: 1.5625rem;
-    --text-xl: clamp(1.75rem, 1.25rem + 2vi, 2.5rem);
-    --leading-text: 1.55;
-    --leading-tight: 1.15;
-    /* Движение */
-    --dur-fast: 120ms;
-    --dur-base: 200ms;
-    --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
-    scroll-behavior: smooth;
-    accent-color: var(--color-accent);
+:root {
+color-scheme: light dark;
+
+--color-bg: #FBFBFD;
+--color-text: #14161E;
+--color-accent: #1A40E7;
+--color-surface: #E7EAFD;
+--color-note: #8A1C1C;
+--color-muted: #3A3F4F;
+--color-footer-bg: #14161E;
+--color-footer-text: #F3F5FE;
+
+/* Шкала интервалов */
+--space-s: 1rem;
+--space-m: 1.5rem;
+--space-l: 2.5rem;
+--space-xl: 4rem;
+--page-gutter: 1.5rem;
+--page-measure: 64rem;
+
+/* Шкала скруглений */
+--radius-s: 0.375rem;
+--radius-m: 0.75rem;
+
+/* Шкала возвышения */
+--shadow-color: #14161E;
+--shadow-s: 0 1px 2px color-mix(in oklab, var(--shadow-color) 14%, transparent);
+--shadow-m:
+0 2px 4px color-mix(in oklab, var(--shadow-color) 10%, transparent),
+0 8px 24px color-mix(in oklab, var(--shadow-color) 14%, transparent);
+
+/* Шкала анимации */
+--dur-fast: 120ms;
+--dur-base: 200ms;
+--ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+/* Плавная прокрутка */
+scroll-behavior: smooth;
+
+/* Шрифты */
+--font-base: "PT Sans", Arial, sans-serif;
+--font-display: "Oswald", "PT Sans", Arial, sans-serif;
+
+/* Шкала кеглей */
+--text-base: 1rem;
+--text-md: calc(var(--text-base) * 1.25);
+--text-lg: calc(var(--text-md) * 1.25);
+--text-xl: calc(var(--text-lg) * 1.25);
+
+/* Токены полей формы */
+--field-bg: #FFFFFF;
+--field-border: #6B7080;
+--field-placeholder: #555B6B;
+--field-invalid: #B42318;
+--field-size: 2.75rem;
+
+/* Размеры собственных элементов управления */
+--control-size: 1.25em;
+--control-mark: 0.65em;
+
+/* Цвета интерактивных состояний */
+--accent-hover: color-mix(in oklab, var(--color-accent) 82%, var(--color-text));
+--accent-active: color-mix(in oklab, var(--color-accent) 64%, var(--color-text));
+--accent-visited: color-mix(in oklab, var(--color-accent) 55%, var(--color-text));
+
+--state-surface: color-mix(in oklab, var(--color-accent) 12%, var(--color-bg));
+--state-off: color-mix(in oklab, var(--color-text) 45%, var(--color-bg));
+
+/* Цвет элементов управления браузера */
+accent-color: var(--color-accent);
+caret-color: var(--color-accent);
+
+/* Межстрочный интервал и ширина текста */
+--leading-text: 1.55;
+--leading-tight: 1.15;
+--measure: 68ch;
+}
+
+/* Ограничение ширины основной части */
+main {
+grid-area: main;
+display: grid;
+
+grid-template-columns:
+[full-start] minmax(var(--page-gutter), 1fr)
+[content-start] minmax(0, var(--page-measure)) [content-end]
+minmax(var(--page-gutter), 1fr) [full-end];
+
+max-inline-size: none;
+margin-inline: 0;
+padding-inline: 0;
+}
+
+/* Внутренние отступы шапки, основной части и подвала */
+:where(header, main, footer) {
+padding-inline: var(--page-gutter);
+padding-block: var(--space-l);
+}
+
+/* Вертикальные интервалы между соседними блоками */
+:where(main, main section) > * + * {
+margin-block-start: var(--space-s);
+}
+
+main > section + section {
+margin-block-start: clamp(
+var(--space-l),
+1rem + 3vi,
+var(--space-xl)
+);
+}
+
+/* Акцентный вводный абзац */
+.lead {
+padding-block: var(--space-s);
+padding-inline: var(--space-m);
+border-inline-start: 4px solid var(--color-accent);
+}
+
+body {
+display: grid;
+grid-template-areas:
+"header"
+"main"
+"footer";
+grid-template-rows: auto 1fr auto;
+min-block-size: 100dvb;
+
+font-family: var(--font-base);
+font-size: var(--text-base);
+color: var(--color-text);
+background-color: var(--color-bg);
+line-height: var(--leading-text);
+}
+
+:where(h1, h2) {
+font-family: var(--font-display);
+}
+
+h1 {
+font-size: clamp(
+var(--text-lg),
+1.25rem + 0.75vi,
+var(--text-xl)
+);
+}
+
+h2 {
+font-size: var(--text-lg);
+}
+
+h3 {
+font-size: var(--text-md);
+}
+
+:where(h1, h2, h3) {
+line-height: var(--leading-tight);
+text-wrap: balance;
+}
+
+p {
+max-inline-size: var(--measure);
+}
+
+@media (prefers-color-scheme: dark) {
+:root {
+--color-bg: #14161E;
+--color-text: #F3F5FE;
+--color-accent: #A9BCFF;
+--color-surface: #252A38;
+--color-note: #FFB4A9;
+--color-muted: #C4CBD8;
+--color-footer-bg: #0B0C12;
+--color-footer-text: #F3F5FE;
+--field-bg: #252A38;
+--field-border: #AEB7C8;
+--field-placeholder: #C4CBD8;
+--field-invalid: #FFB4A9;
+
+/* Тёмная тень */
+--shadow-color: #000000;
+}
+
+/* Приглушаем изображения в тёмной теме */
+main img {
+filter: brightness(0.85) saturate(0.9);
+}
+}
+}
+@layer components {
+  /* Блок «меню»: оформление не зависит от того, где блок стоит */
+  .menu__list {
+    display: flex;
+    list-style: none;
+    padding-inline-start: 0;
+    gap: var(--space-s);
+  }
+  
+  /* Ряд карточек с шагами участия */
+  main ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  padding-inline-start: 0;
+  list-style-position: inside;
+  }
+  
+  /* Сами карточки */
+  main ol > li {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+  padding: var(--space-m);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-m);
+  }
+  
+  /* Сетка частых вопросов */
+  #faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--space-l) var(--space-s);
+  }
+  
+  /* Убираем прежние внешние отступы */
+  #faq > * {
+  margin-block-start: 0;
+  }
+  
+  /* Заголовок занимает всю ширину сетки */
+  #faq > h2 {
+  grid-column: 1 / -1;
+  }
+  
+  /* Карточки вопросов */
+  #faq > details {
+  min-inline-size: 0;
+  padding: var(--space-m);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-m);
+  }
+  
+  .menu__item {
+  margin: 0;
+  }
+  
+  .menu__link {
+  display: inline-block;
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: none;
+  padding-block: var(--space-s);
+  padding-inline: var(--space-s);
+  }
+  
+  .menu__link--current {
+  color: var(--color-text);
+  text-decoration: underline;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-bg: #14161e;
-      --color-text: #f3f5fe;
-      --color-accent: #a9bcff;
-      --color-surface: #252a38;
-      --color-note: #ffb4a9;
-      --color-footer-bg: #0b0c12;
-      --field-bg: #252a38;
-      --field-border: #aeb7c8;
-      --field-invalid: #ffb4a9;
+  .visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  }
+  
+  .visually-hidden:focus {
+  position: static;
+  inline-size: auto;
+  block-size: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  }
+  
+  /* Контекст форматирования для разделов */
+  main section {
+  display: flow-root;
+  }
+  
+  /* Боковая заметка */
+  .sidenote {
+  float: inline-end;
+  inline-size: 18rem;
+  max-inline-size: 45%;
+  margin-inline-start: var(--space-m);
+  padding-inline: var(--space-s);
+  padding-block: var(--space-s);
+  }
+  /* Скругление, обрезка и тень у медиа */
+  figure {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-s);
+    inline-size: min(100%, 28rem);
+
+    border-radius: var(--radius-m);
+    overflow: clip;
+    box-shadow: var(--shadow-m);
+}
+
+/* Адаптивное изображение */
+picture {
+display: block;
+inline-size: 100%;
+}
+
+picture img {
+display: block;
+inline-size: 100%;
+block-size: auto;
+aspect-ratio: 1 / 1;
+object-fit: cover;
+}
+
+/* Широкий кадр на больших экранах */
+@media (min-width: 40rem) {
+picture img {
+aspect-ratio: 16 / 9;
+}
+}
+
+/* Адаптивный размер встроенной страницы */
+iframe {
+inline-size: 100%;
+block-size: auto;
+aspect-ratio: 16 / 9;
+}
+
+/* Обычные разделы занимают центральную колонку */
+main > * {
+grid-column: content;
+}
+
+/* Раздел записи занимает всю ширину */
+#signup {
+grid-column: full;
+padding-block: var(--space-l);
+padding-inline: var(--page-gutter);
+background-color: var(--color-surface);
+}
+  
+  h1 {
+    color: var(--color-accent);
     }
-    img { filter: brightness(0.85) saturate(0.9); }
+  main a {
+    color: var(--color-accent);
+   }
+  
+/* Выделенная заметка */
+.note {
+color: var(--color-note);
+background-color: color-mix(in oklab, var(--color-note) 8%, transparent);
+border-radius: var(--radius-s);
+box-shadow: var(--shadow-s);
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    :root { --dur-fast: 0s; --dur-base: 0s; scroll-behavior: auto; }
+  
+  figcaption {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding-block: var(--space-s);
+  padding-inline: var(--space-m);
+  color: var(--color-text);
+  background-color: color-mix(in oklab, var(--color-bg) 90%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   }
-
-  body {
-    font-family: var(--font-base);
-    font-size: var(--text-base);
-    line-height: var(--leading-text);
-    color: var(--color-text);
-    background-color: var(--color-bg);
+  
+  /* Липкие заголовки таблиц */
+  thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: var(--color-surface);
   }
-  h1, h2 { font-family: var(--font-display); line-height: var(--leading-tight); }
-  h1 { font-size: var(--text-xl); color: var(--color-accent); }
-  h2 { font-size: var(--text-lg); }
-  p, ul, blockquote { max-inline-size: var(--measure); }
-  main ul { padding-inline-start: var(--space-m); }
-  a { color: var(--color-accent); }
+  
+  /* Ссылка для возврата к началу страницы */
+  .to-top {
+  position: fixed;
+  inset-block-end: var(--space-s);
+  inset-inline-end: var(--space-s);
+  z-index: 10;
+  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  
+  padding-inline: var(--space-s);
+  padding-block: var(--space-s);
+  
+  color: var(--color-footer-text);
+  background-color: var(--color-accent);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-m);
+  text-decoration: none;
+  }
+  
+  /* Градиент в шапке */
+header {
+grid-area: header;
+display: flex;
+flex-direction: column;
+align-items: start;
+justify-content: start;
+gap: var(--space-s);
+background-image: linear-gradient(to bottom, var(--color-surface), var(--color-bg));
 }
 
-@layer components {
-  .page { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; min-block-size: 100vh; }
-  .header, .footer { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-s); padding: var(--space-m); }
-  .header { background-image: linear-gradient(to bottom, var(--color-surface), var(--color-bg)); }
-  .footer { font-size: var(--text-s); color: var(--color-footer-text); background-color: var(--color-footer-bg); }
-  .footer a { color: currentColor; display: inline-block; padding-block: var(--space-xs); }
-
-  .skip-link { position: absolute; inset-block-start: var(--space-xs); inset-inline-start: var(--space-xs); padding: var(--space-xs); background-color: var(--color-bg); transform: translateY(-200%); }
-  .skip-link:focus { transform: none; }
-
-  .menu__list { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; }
-  .menu__link { display: flex; align-items: center; min-block-size: var(--tap-size); padding-inline: var(--space-s); border-radius: var(--radius-s); font-weight: 700; text-decoration: none; }
-  .menu__link[aria-current="page"] { color: var(--color-text); background-color: var(--color-surface); text-decoration: underline; }
-
-  main { display: grid; grid-template-columns: minmax(0, var(--page-measure)); justify-content: center; gap: var(--space-l); padding: var(--space-l) var(--space-m); }
-  main section { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-s); }
-  .lead { padding: var(--space-s); border-inline-start: 4px solid var(--color-accent); }
-  .note { padding: var(--space-s); color: var(--color-note); border: 1px solid currentColor; border-radius: var(--radius-s); }
-
-  .cards, .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: var(--space-s); inline-size: 100%; max-inline-size: none; }
-  main .cards { padding-inline-start: 0; list-style: none; }
-  .steps { list-style-position: inside; }
-  .cards__item, .steps__item, .faq__item { padding: var(--space-m); background-color: var(--color-surface); border-radius: var(--radius-m); }
-
-  .figure { position: relative; inline-size: min(100%, 40rem); overflow: hidden; border-radius: var(--radius-m); box-shadow: var(--shadow); }
-  .figure__image { inline-size: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
-  .figure__caption { position: absolute; inset-inline: 0; inset-block-end: 0; padding: var(--space-xs) var(--space-s); background-color: var(--color-bg); }
-  .video { inline-size: min(100%, 40rem); aspect-ratio: 16 / 9; }
-
-  .table-wrap { inline-size: 100%; overflow-x: auto; }
-  .table { inline-size: 100%; border-collapse: collapse; }
-  .table th, .table td { padding: var(--space-xs); border: 1px solid var(--field-border); text-align: start; vertical-align: top; }
-  .table thead th { background-color: var(--color-surface); }
-
-  .faq > .faq__item { align-self: stretch; }
-  .faq__item summary { min-block-size: var(--tap-size); font-weight: 700; cursor: pointer; }
-  .faq__item[open] p { animation: reveal var(--dur-base) var(--ease-out); }
-
-  .to-top { position: fixed; inset-block-end: var(--space-s); inset-inline-end: var(--space-s); display: flex; align-items: center; justify-content: center; inline-size: var(--tap-size); block-size: var(--tap-size); color: var(--color-bg); background-color: var(--color-accent); border-radius: var(--radius-m); text-decoration: none; box-shadow: var(--shadow); }
-  .footer { padding-block-end: var(--space-l); }
+/* Широкий экран */
+@media (width >= 48rem) {
+:root {
+--page-gutter: var(--space-l);
 }
 
-@keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
-
-@layer components {
-  .signup { padding: var(--space-m); background-color: var(--color-surface); border-radius: var(--radius-m); }
-  .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-s); inline-size: 100%; }
-  .form__field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); max-inline-size: none; }
-  .form__input { inline-size: 100%; min-block-size: var(--tap-size); padding: var(--space-xs); color: var(--color-text); background-color: var(--field-bg); border: 1px solid var(--field-border); border-radius: var(--radius-s); }
-  .form__input:user-invalid { border: 2px solid var(--field-invalid); }
-  .form__group { padding: var(--space-s); border: 1px solid var(--field-border); border-radius: var(--radius-s); }
-  .form__check { display: flex; align-items: center; gap: var(--space-xs); min-block-size: var(--tap-size); }
-  .form__toggle { inline-size: var(--control-size); block-size: var(--control-size); }
-  .button { justify-self: start; min-block-size: var(--tap-size); padding: var(--space-xs) var(--space-m); font-weight: 700; color: var(--color-bg); background-color: var(--color-accent); border: 2px solid var(--color-accent); border-radius: var(--radius-s); cursor: pointer; }
-
-  /* Состояния */
-  a, .button, .form__input, .form__toggle, summary { transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
-  a:hover, summary:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-  a:active, summary:active { color: var(--color-text); }
-  .to-top:active { color: var(--color-bg); background-color: var(--color-text); }
-  .button:hover { color: var(--color-accent); background-color: var(--color-bg); }
-  .button:active { color: var(--color-bg); background-color: var(--color-text); border-color: var(--color-text); }
-  .form__input:hover, .form__toggle:hover { border-color: var(--color-accent); }
-  .form__input:active { background-color: var(--color-surface); }
-  a:focus-visible, summary:focus-visible, .button:focus-visible, .form__input:focus-visible, .form__toggle:focus-visible, .table-wrap:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
-  .button:disabled, .form__input:disabled, .form__toggle:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  @media (min-width: 40rem) {
-    .figure__image { aspect-ratio: 16 / 9; }
-    .form__field { grid-template-columns: 14rem minmax(0, 1fr); align-items: center; }
+header {
+flex-direction: row;
+align-items: center;
+justify-content: space-between;
+gap: var(--space-m);
+    }
   }
-
-  @media (min-width: 48rem) {
-    .header, .footer { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+@media print {
+.to-top {
+display: none;
   }
+}
+
+/* Карточка вопроса — контейнер */
+#faq details {
+container-type: inline-size;
+container-name: card;
+}
+
+#faq summary {
+font-size: var(--text-base);
+}
+
+@container card (width >= 22rem) {
+#faq summary {
+font-size: var(--text-md);
+}
+}
+
+#signup form {
+container-type: inline-size;
+container-name: signup;
+}
+
+#signup form p {
+display: grid;
+grid-template-columns: 1fr;
+gap: var(--space-s);
+}
+
+#signup form p > br {
+display: none;
+}
+
+/* Когда форма становится достаточно широкой */
+@container signup (width >= 30rem) {
+
+#signup form p {
+grid-template-columns: 30cqi 1fr;
+align-items: center;
+gap: var(--space-s);
+}
+}
+
+/* Основное оформление полей */
+#signup form :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) {
+inline-size: 100%;
+min-block-size: var(--field-size);
+padding-block: var(--space-s);
+padding-inline: var(--space-s);
+border: 1px solid var(--field-border);
+border-radius: var(--radius-s);
+background-color: var(--field-bg);
+color: var(--color-text);
+}
+
+/* Подсказка внутри поля */
+#signup form ::placeholder {
+color: var(--field-placeholder);
+opacity: 1;
+}
+
+/* Ошибка после взаимодействия с полем */
+#signup form :user-invalid {
+border-color: var(--field-invalid);
+border-width: 2px;
+}
+
+#signup form label:has(input:is([type="checkbox"], [type="radio"])) {
+display: flex;
+align-items: center;
+gap: var(--space-s);
+min-block-size: var(--field-size);
+}
+
+#signup form input:is([type="checkbox"], [type="radio"]) {
+appearance: none;
+display: grid;
+place-content: center;
+flex: 0 0 auto;
+
+inline-size: var(--control-size);
+block-size: var(--control-size);
+
+margin: 0;
+padding: 0;
+border: 2px solid var(--field-border);
+border-radius: var(--radius-s);
+background-color: var(--field-bg);
+}
+
+/* Круглая рамка у переключателей выбора */
+#signup form input[type="radio"] {
+border-radius: 50%;
+}
+
+/* Слой отметки */
+#signup form input:is([type="checkbox"], [type="radio"])::before {
+content: "";
+inline-size: var(--control-mark);
+block-size: var(--control-mark);
+background-color: var(--field-bg);
+scale: 0;
+transition: scale var(--dur-fast) var(--ease-out);
+}
+
+/* Галочка */
+#signup form input[type="checkbox"]::before {
+clip-path: polygon(
+14% 44%,
+0 60%,
+40% 100%,
+100% 18%,
+86% 4%,
+38% 70%
+);
+}
+
+#signup form input[type="radio"]::before {
+border-radius: 50%;
+}
+
+#signup form input[type="checkbox"]:checked:not([role="switch"]) {
+background-color: var(--color-accent);
+border-color: var(--color-accent);
+}
+
+#signup form input[type="checkbox"]:checked:not([role="switch"])::before {
+scale: 1;
+}
+
+#signup form input[type="radio"]:checked {
+background-color: var(--color-accent);
+border-color: var(--color-accent);
+}
+
+#signup form input[type="radio"]:checked::before {
+scale: 1;
+}
+
+#signup form input[type="checkbox"][role="switch"] {
+inline-size: calc(var(--control-size) * 2);
+border-radius: var(--control-size);
+background-color: var(--field-border);
+place-content: center start;
+padding: 2px;
+}
+
+#signup form input[type="checkbox"][role="switch"]::before {
+border-radius: 50%;
+clip-path: none;
+scale: 1;
+translate: 0;
+transition: translate var(--dur-base) var(--ease-out);
+}
+
+#signup form input[type="checkbox"][role="switch"]:checked::before {
+translate: var(--control-size);
+}
+
+#signup form input[type="checkbox"][role="switch"]:checked {
+background-color: var(--color-accent);
+border-color: var(--color-accent);
+}
+
+#signup form label:has(input[type="radio"]:checked) {
+color: var(--color-accent);
+font-weight: 700;
+}
+
+@media (forced-colors: active) {
+#signup form input:is([type="checkbox"], [type="radio"]) {
+appearance: auto;
+}
+}
+
+/* Текущий пункт меню */
+.menu__link[aria-current="page"] {
+color: var(--color-text);
+background-color: var(--state-surface);
+text-decoration: underline;
+text-decoration-thickness: 2px;
+}
+
+/* Наведение — только для устройств с указателем */
+@media (hover: hover) {
+a:hover {
+color: var(--accent-hover);
+}
+
+/* Нажатие */
+a:active,
+button:active {
+color: var(--accent-active);
+  }
+  
+.menu__link:hover {
+text-decoration: underline;
+}
+
+}
+
+/* Посещённые ссылки */
+main a:visited {
+color: var(--accent-visited);
+}
+
+/* Цель перехода по ссылке */
+main :target {
+outline: 2px dashed var(--color-accent);
+outline-offset: var(--space-s);
+}
+
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+outline: 2px solid var(--color-accent);
+outline-offset: 3px;
+}
+
+#signup form p:focus-within label {
+color: var(--color-accent);
+}
+
+/* Недоступная кнопка */
+#signup form button[aria-disabled="true"] {
+color: var(--state-off);
+border: 1px solid var(--state-off);
+background-color: transparent;
+cursor: not-allowed;
+}
+
+/* У недоступной кнопки нет отклика на наведение */
+@media (hover: hover) {
+#signup form button[aria-disabled="true"]:hover {
+color: var(--state-off);
+border-color: var(--state-off);
+background-color: transparent;
+}
+}
+
+/* У недоступной кнопки нет отклика на нажатие */
+#signup form button[aria-disabled="true"]:active {
+color: var(--state-off);
+border-color: var(--state-off);
+background-color: transparent;
+}
+
+/* Переходы интерактивных элементов */
+:where(a, button, summary) {
+transition:
+color var(--dur-fast) var(--ease-out),
+background-color var(--dur-fast) var(--ease-out);
+}
+
+#signup form :is(
+input:not([type="radio"]):not([type="checkbox"]),
+select,
+textarea
+) {
+transition:
+border-color var(--dur-fast) var(--ease-out),
+background-color var(--dur-fast) var(--ease-out);
+}
+
+@keyframes reveal {
+from {
+opacity: 0;
+translate: 0 -0.5rem;
+}
+}
+
+#faq details[open] > :not(summary) {
+animation: reveal var(--dur-base) var(--ease-out);
+}
+
+
+    footer {
+      grid-area: footer;
+      font-size: 0.875em;
+      color: var(--color-footer-text);
+      background-color: var(--color-footer-bg);
+    }
+    
+   footer a {
+     color: currentColor;
+    }
+    }
+
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+transition-duration: 1ms !important;
+animation-duration: 1ms !important;
+animation-iteration-count: 1 !important;
+}
+
+:root {
+scroll-behavior: auto;
+}
 }
