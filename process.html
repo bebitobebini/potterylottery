@@ -6,23 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Гончарная мастерская — как создаётся керамика</title>
     <meta name="description" content="Узнайте об этапах создания керамики: подготовке глины, формовании изделия, сушке, глазуровании и обжиге в гончарной мастерской.">
+    <link rel="stylesheet" href="style.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#1A40E7">
     <meta property="og:title" content="Как создаётся керамика">
     <meta property="og:description" content="Основные этапы гончарного дела: от подготовки глины до готового керамического изделия.">
-    <meta property="og:image" content="https://bebitobebini.github.io/potterylottery/img/pottery-workshop.jpg"
+    <meta property="og:image" content="https://bebitobebini.github.io/potterylottery/img/pottery-workshop.jpg">
   </head>
-  <body>
-    <header>
-      <a href="#content">Перейти к основному содержанию</a>
+  <body class="page" id="top">
+    <header class="header">
+      <a class="skip-link" href="#content">Перейти к основному содержанию</a>
       <h1>Как создаётся керамика</h1>
       <p>Материалы, инструменты и основные этапы работы</p>
 
-      <nav aria-label="Главная навигация">
-        <ul>
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="process.html">Как создаётся керамика</a></li>
-          <li><a href="signup.html">Запись на занятие</a></li>
+      <nav class="menu" aria-label="Главная навигация">
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="index.html">Главная</a></li>
+          <li class="menu__item"><a class="menu__link" href="process.html" aria-current="page">Как создаётся керамика</a></li>
+          <li class="menu__item"><a class="menu__link" href="signup.html">Запись на занятие</a></li>
         </ul>
       </nav>
     </header>
@@ -30,14 +31,14 @@
     <main id="content">
       <section>
         <h2>С чего начинается работа</h2>
-        <p>Создание керамического изделия начинается с подготовки материала. Глина должна иметь подходящую влажность и однородную структуру. Перед формованием из неё удаляют лишний воздух и тщательно разминают массу.</p>
+        <p class="lead">Создание керамического изделия начинается с подготовки материала. Глина должна иметь подходящую влажность и однородную структуру. Перед формованием из неё удаляют лишний воздух и тщательно разминают массу.</p>
 
-        <figure>
-          <img src="img/pottery-process.jpg"
+        <figure class="figure">
+          <img class="figure__image" src="img/pottery-process.jpg"
                width="800"
                height="533"
                alt="Руки мастера подготавливают глину на рабочем столе перед формованием">
-          <figcaption>Подготовка глины перед началом работы</figcaption>
+          <figcaption class="figure__caption">Подготовка глины перед началом работы</figcaption>
         </figure>
       </section>
 
@@ -58,12 +59,12 @@
 
       <section>
         <h2>Пять основных этапов</h2>
-        <ol>
-          <li><strong>Подготовка глины.</strong> Материал разминают и доводят до подходящей консистенции.</li>
-          <li><strong>Формование.</strong> Изделие создают на гончарном круге или вручную.</li>
-          <li><strong>Сушка.</strong> Изделие постепенно теряет влагу. Слишком быстрое высыхание может привести к трещинам.</li>
-          <li><strong>Обжиг.</strong> Высушенную керамику обрабатывают в специальной печи при подходящей температуре.</li>
-          <li><strong>Декорирование.</strong> При необходимости наносят глазурь и проводят дополнительный обжиг.</li>
+        <ol class="steps">
+          <li class="steps__item"><strong>Подготовка глины.</strong> Материал разминают и доводят до подходящей консистенции.</li>
+          <li class="steps__item"><strong>Формование.</strong> Изделие создают на гончарном круге или вручную.</li>
+          <li class="steps__item"><strong>Сушка.</strong> Изделие постепенно теряет влагу. Слишком быстрое высыхание может привести к трещинам.</li>
+          <li class="steps__item"><strong>Обжиг.</strong> Высушенную керамику обрабатывают в специальной печи при подходящей температуре.</li>
+          <li class="steps__item"><strong>Декорирование.</strong> При необходимости наносят глазурь и проводят дополнительный обжиг.</li>
         </ol>
       </section>
 
@@ -71,7 +72,8 @@
         <h2>Сколько времени занимает изготовление</h2>
         <p>Продолжительность каждого этапа зависит от размера изделия, состава глины, толщины стенок и условий сушки.</p>
 
-        <table>
+        <div class="table-wrap" tabindex="0">
+<table class="table">
           <caption>Этапы изготовления керамики</caption>
           <thead>
             <tr>
@@ -103,6 +105,7 @@
             </tr>
           </tbody>
         </table>
+</div>
 
         <p>Срок изготовления готового изделия обычно превышает продолжительность одного мастер-класса: сушка и обжиг требуют дополнительного времени.</p>
       </section>
@@ -116,7 +119,7 @@
 
       <section>
         <h2>Занятия в мастерской</h2>
-        <p>Ближайший ознакомительный мастер-класс запланирован на <time datetime="2026-11-21T11:00">21 ноября 2026 года в 11:00</time>. Актуальную дату необходимо подтвердить при записи.</p>
+        <p class="note">Ближайший ознакомительный мастер-класс запланирован на <time datetime="2026-11-21T11:00">21 ноября 2026 года в 11:00</time>. Актуальную дату необходимо подтвердить при записи.</p>
 
         <blockquote>
           <p>В гончарном деле результат зависит не только от замысла, но и от внимания к материалу на каждом этапе.</p>
@@ -125,29 +128,30 @@
         <p><a href="signup.html">Записаться на занятие</a> или <a href="index.html">вернуться на главную страницу</a>.</p>
       </section>
 
-      <section>
+      <section class="faq">
         <h2>Частые вопросы о процессе</h2>
 
-        <details>
+        <details class="faq__item">
           <summary>Почему глиняное изделие может треснуть?</summary>
           <p>Причинами могут быть неравномерная толщина стенок, неправильное соединение деталей, неравномерная сушка или неподходящий режим обжига.</p>
         </details>
 
-        <details>
+        <details class="faq__item">
           <summary>Зачем изделие обжигают?</summary>
           <p>Обжиг изменяет свойства глины и превращает высушенную заготовку в керамический материал. Температура зависит от состава глины и технологии.</p>
         </details>
 
-        <details>
+        <details class="faq__item">
           <summary>Можно ли сделать изделие без гончарного круга?</summary>
           <p>Да. Миски, небольшие фигурки и другие предметы можно создавать вручную, используя лепку и формование из пластов глины.</p>
         </details>
       </section>
     </main>
 
-    <footer>
+    <footer class="footer">
       <p><span aria-hidden="true">◆</span> Гончарная мастерская — изделия ручной работы и занятия.</p>
       <p><a href="index.html">На главную страницу</a></p>
     </footer>
+    <a class="to-top" href="#top" aria-label="Наверх">↑</a>
   </body>
 </html>

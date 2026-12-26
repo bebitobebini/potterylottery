@@ -6,23 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Гончарная мастерская — запись на занятие</title>
     <meta name="description" content="Запишитесь на мастер-класс по гончарному делу. Выберите дату, формат занятия и оставьте контактные данные для подтверждения записи.">
+    <link rel="stylesheet" href="style.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#1A40E7">
     <meta property="og:title" content="Запись на занятие">
     <meta property="og:description" content="Выберите формат занятия по гончарному делу и отправьте заявку на участие в мастер-классе.">
-    <meta property="og:image" content="https://bebitobebini.github.io/potterylottery/img/pottery-workshop.jpg"
+    <meta property="og:image" content="https://bebitobebini.github.io/potterylottery/img/pottery-workshop.jpg">
   </head>
-  <body>
-    <header>
-      <a href="#content">Перейти к основному содержанию</a>
+  <body class="page" id="top">
+    <header class="header">
+      <a class="skip-link" href="#content">Перейти к основному содержанию</a>
       <h1>Запись на занятие</h1>
       <p>Выберите удобный формат знакомства с гончарным делом</p>
 
-      <nav aria-label="Главная навигация">
-        <ul>
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="process.html">Как создаётся керамика</a></li>
-          <li><a href="signup.html">Запись на занятие</a></li>
+      <nav class="menu" aria-label="Главная навигация">
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="index.html">Главная</a></li>
+          <li class="menu__item"><a class="menu__link" href="process.html">Как создаётся керамика</a></li>
+          <li class="menu__item"><a class="menu__link" href="signup.html" aria-current="page">Запись на занятие</a></li>
         </ul>
       </nav>
     </header>
@@ -30,7 +31,7 @@
     <main id="content">
       <section>
         <h2>Перед записью</h2>
-        <p>Мастер-классы рассчитаны на начинающих. Все основные материалы и инструменты предоставляются на занятии.</p>
+        <p class="lead">Мастер-классы рассчитаны на начинающих. Все основные материалы и инструменты предоставляются на занятии.</p>
 
         <ul>
           <li>Продолжительность занятия — два часа.</li>
@@ -40,32 +41,32 @@
         </ul>
       </section>
 
-      <section>
+      <section class="signup">
         <h2>Форма записи на мастер-класс</h2>
         <p>Заполните обязательные поля и укажите предпочтительный формат занятия.</p>
 
-        <form action="https://example.org/signup" method="post">
-          <p>
-            <label for="name">Ваше имя (обязательное поле)</label><br>
-            <input type="text"
+        <form class="form" action="https://example.org/signup" method="post">
+          <p class="form__field">
+            <label class="form__label" for="name">Ваше имя (обязательное поле)</label>
+            <input class="form__input" type="text"
                    id="name"
                    name="name"
                    autocomplete="name"
                    required>
           </p>
 
-          <p>
-            <label for="email">Электронная почта (обязательное поле)</label><br>
-            <input type="email"
+          <p class="form__field">
+            <label class="form__label" for="email">Электронная почта (обязательное поле)</label>
+            <input class="form__input" type="email"
                    id="email"
                    name="email"
                    autocomplete="email"
                    required>
           </p>
 
-          <p>
-            <label for="phone">Телефон в формате +7 и 10 цифр</label><br>
-            <input type="tel"
+          <p class="form__field">
+            <label class="form__label" for="phone">Телефон в формате +7 и 10 цифр</label>
+            <input class="form__input" type="tel"
                    id="phone"
                    name="phone"
                    autocomplete="tel"
@@ -73,18 +74,18 @@
                    title="Введите знак +, цифру 7 и ещё 10 цифр без пробелов, например +79771338812">
           </p>
 
-          <p>
-            <label for="date">Желаемая дата занятия (обязательное поле)</label><br>
-            <input type="date"
+          <p class="form__field">
+            <label class="form__label" for="date">Желаемая дата занятия (обязательное поле)</label>
+            <input class="form__input" type="date"
                    id="date"
                    name="date"
                    min="2026-10-19"
                    required>
           </p>
 
-          <p>
-            <label for="format">Формат участия</label><br>
-            <select id="format" name="format" required>
+          <p class="form__field">
+            <label class="form__label" for="format">Формат участия</label>
+            <select class="form__input" id="format" name="format" required>
               <option value="">Выберите формат</option>
               <option value="wheel">Работа на гончарном круге</option>
               <option value="handbuilding">Ручная лепка</option>
@@ -92,66 +93,66 @@
             </select>
           </p>
 
-          <p>
-            <label for="experience">Есть ли у вас опыт работы с глиной?</label><br>
-            <select id="experience" name="experience">
+          <p class="form__field">
+            <label class="form__label" for="experience">Есть ли у вас опыт работы с глиной?</label>
+            <select class="form__input" id="experience" name="experience">
               <option value="beginner">Нет, я начинающий участник</option>
               <option value="some">Пробовал(а) несколько раз</option>
               <option value="experienced">Уже занимался(ась) гончарным делом</option>
             </select>
           </p>
 
-          <fieldset>
+          <fieldset class="form__group">
             <legend>Как удобнее получить подтверждение записи?</legend>
-            <label>
-              <input type="radio" name="confirm" value="email" checked>
+            <label class="form__check">
+              <input class="form__toggle" type="radio" name="confirm" value="email" checked>
               По электронной почте
             </label>
-            <br>
-            <label>
-              <input type="radio" name="confirm" value="phone">
+            
+            <label class="form__check">
+              <input class="form__toggle" type="radio" name="confirm" value="phone">
               По телефону
             </label>
           </fieldset>
 
-          <p>
-            <label for="message">Комментарий к записи (не более 500 знаков)</label><br>
-            <textarea id="message"
+          <p class="form__field">
+            <label class="form__label" for="message">Комментарий к записи (не более 500 знаков)</label>
+            <textarea class="form__input" id="message"
                       name="message"
                       rows="4"
                       maxlength="500"></textarea>
           </p>
 
           <p>
-            <button type="submit">Отправить заявку</button>
+            <button class="button" type="submit">Отправить заявку</button>
           </p>
         </form>
       </section>
 
       <section>
         <h2>Что происходит после записи</h2>
-        <ol>
-          <li>Вы оставляете контактные данные и выбираете формат.</li>
-          <li>Согласовываете дату и время занятия.</li>
-          <li>Получаете подтверждение и информацию о посещении мастерской.</li>
+        <ol class="steps">
+          <li class="steps__item">Вы оставляете контактные данные и выбираете формат.</li>
+          <li class="steps__item">Согласовываете дату и время занятия.</li>
+          <li class="steps__item">Получаете подтверждение и информацию о посещении мастерской.</li>
         </ol>
 
       </section>
 
-      <section>
+      <section class="faq">
         <h2>Вопросы об участии</h2>
 
-        <details>
+        <details class="faq__item">
           <summary>Нужно ли покупать глину заранее?</summary>
           <p>Нет. На ознакомительном занятии материал предоставляется мастерской.</p>
         </details>
 
-        <details>
+        <details class="faq__item">
           <summary>Можно ли прийти без опыта?</summary>
           <p>Да. Программа для начинающих включает знакомство с материалом, инструментами и базовыми приёмами формования.</p>
         </details>
 
-        <details>
+        <details class="faq__item">
           <summary>Когда можно забрать своё изделие?</summary>
           <p>После сушки и необходимых этапов обжига. Срок зависит от размера изделия и загрузки мастерской.</p>
         </details>
@@ -163,9 +164,10 @@
       </section>
     </main>
 
-    <footer>
+    <footer class="footer">
       <p><span aria-hidden="true">◆</span> Гончарная мастерская — изделия ручной работы и занятия.</p>
       <p><a href="index.html">На главную страницу</a></p>
     </footer>
+    <a class="to-top" href="#top" aria-label="Наверх">↑</a>
   </body>
 </html>
